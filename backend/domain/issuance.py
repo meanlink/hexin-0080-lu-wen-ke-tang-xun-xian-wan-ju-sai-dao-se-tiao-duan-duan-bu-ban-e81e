@@ -15,4 +15,7 @@ def reads(conn,code):
     card=sheets.find(conn,code)
     flags=conn.execute("SELECT * FROM print_detections WHERE sheet=%s ORDER BY tile",(code,)).fetchall()
     fixes=conn.execute("SELECT * FROM print_patches WHERE sheet=%s ORDER BY tile",(code,)).fetchall()
-    return {"sheet":card,"flags":flags,"patches":fixes,"checkpoint_path":decisions.current_path(conn,code)}
+    from domain import school
+    materials=school.plate_materials(conn,code)
+    return {"sheet":card,"flags":flags,"patches":fixes,
+            "checkpoint_path":decisions.current_path(conn,code),"materials":materials}

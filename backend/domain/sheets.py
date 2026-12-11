@@ -13,9 +13,14 @@ def find(conn,code,*,lock=False):
 
 def create(conn,entry,actor):
     layout.edition(conn,entry.edition)
-    return conn.execute(
+    row=conn.execute(
         "INSERT INTO track_sheets(code,edition,author) VALUES (%s,%s,%s) RETURNING *",(entry.code,entry.edition,actor),
     ).fetchone()
+    if getattr(entry,"class_code",None):
+        from domain import school
+        school.link_sheet(conn,entry,actor)
+        row=conn.execute("SELECT * FROM track_sheets WHERE code=%s",(entry.code,)).fetchone()
+    return row
 
 
 def queue(conn,code,actor):

@@ -3,6 +3,10 @@ from random import Random
 
 def seed(conn):
     conn.execute(
+        "INSERT INTO paper_types(code,name,note) VALUES ('PAPER-LIGHT','浅纹纸','浅色纸面读数相近，以揭纸样本校准断格') "
+        "ON CONFLICT (code) DO NOTHING"
+    )
+    conn.execute(
         "INSERT INTO track_editions(code,class_name,gate,checkpoint,finish) "
         "VALUES ('LINE-F4','柳云循线作品', 'START','TURN','FINISH') ON CONFLICT DO NOTHING"
     )
